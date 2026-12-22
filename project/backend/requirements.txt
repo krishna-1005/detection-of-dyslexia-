@@ -10,3 +10,5 @@ PyPDF2
 gunicorn
 firebase-admin
 PyJWT
+
+numpy
