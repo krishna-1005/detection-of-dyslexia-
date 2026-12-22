@@ -2,11 +2,10 @@
 Cognilex AI - Handwriting Intelligence Backend Routes
 Exposes REST endpoints for single-word recognition, batch worksheet analysis,
 and health/model-info telemetry.
+Uses lazy imports so Gunicorn boots quickly without importing heavy ML libraries at startup.
 """
 
-import os
 import sys
-import threading
 from pathlib import Path
 from flask import Blueprint, request, jsonify
 
@@ -15,41 +14,39 @@ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 if str(WORKSPACE_ROOT) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_ROOT))
 
-from ml_handwriting.recognition.service import (
-    recognize_handwriting,
-    batch_recognize_handwriting,
-    get_recognition_health,
-)
-from ml_handwriting.recognition.handwriting_recognition import get_handwriting_recognizer
-from ml_handwriting.config import (
-    TROCR_MODEL_NAME,
-    DEVICE,
-    STANDARD_IMAGE_WIDTH,
-    STANDARD_IMAGE_HEIGHT,
-)
-
 handwriting_bp = Blueprint("handwriting", __name__)
 
 
-def _prewarm_recognizer():
-    """Pre-initializes recognizer in background so first API request has zero cold-start delay."""
-    try:
-        recognizer = get_handwriting_recognizer()
-        recognizer.load_model(allow_network_download=False)
-    except Exception as exc:
-        print(f"[HANDWRITING PREWARM] Note: {exc}")
-
-
-# Pre-warm once when running the active server worker (avoids double-run in Werkzeug stat reloader)
-if os.environ.get("WERKZEUG_RUN_MAIN") == "true" or os.environ.get("FLASK_ENV") == "production":
-    threading.Thread(target=_prewarm_recognizer, daemon=True).start()
+def _get_ml_components():
+    """Lazily imports recognition service and config on first request."""
+    from ml_handwriting.recognition.service import (
+        recognize_handwriting,
+        batch_recognize_handwriting,
+        get_recognition_health,
+    )
+    from ml_handwriting.config import (
+        TROCR_MODEL_NAME,
+        DEVICE,
+        STANDARD_IMAGE_WIDTH,
+        STANDARD_IMAGE_HEIGHT,
+    )
+    return {
+        "recognize_handwriting": recognize_handwriting,
+        "batch_recognize_handwriting": batch_recognize_handwriting,
+        "get_recognition_health": get_recognition_health,
+        "TROCR_MODEL_NAME": TROCR_MODEL_NAME,
+        "DEVICE": DEVICE,
+        "STANDARD_IMAGE_WIDTH": STANDARD_IMAGE_WIDTH,
+        "STANDARD_IMAGE_HEIGHT": STANDARD_IMAGE_HEIGHT,
+    }
 
 
 @handwriting_bp.route("/api/handwriting/health", methods=["GET"])
 def health():
     """Returns service readiness and runtime device telemetry."""
     try:
-        health_info = get_recognition_health()
+        ml = _get_ml_components()
+        health_info = ml["get_recognition_health"]()
         return jsonify(health_info), 200
     except Exception as e:
         return jsonify({
@@ -62,14 +59,15 @@ def health():
 @handwriting_bp.route("/api/handwriting/model-info", methods=["GET"])
 def model_info():
     """Returns architectural metadata and capabilities."""
-    health_info = get_recognition_health()
+    ml = _get_ml_components()
+    health_info = ml["get_recognition_health"]()
     return jsonify({
-        "model_name": TROCR_MODEL_NAME,
+        "model_name": ml["TROCR_MODEL_NAME"],
         "engine_architecture": "Microsoft TrOCR (Transformer Vision Encoder + RoBERTa Decoder)",
-        "hardware_device": DEVICE,
+        "hardware_device": ml["DEVICE"],
         "runtime_status": health_info.get("model_runtime_status", "unknown"),
         "is_model_loaded": health_info.get("is_model_loaded", False),
-        "target_canvas": f"{STANDARD_IMAGE_WIDTH}x{STANDARD_IMAGE_HEIGHT}",
+        "target_canvas": f"{ml['STANDARD_IMAGE_WIDTH']}x{ml['STANDARD_IMAGE_HEIGHT']}",
         "supported_features": [
             "Handwritten Word Transcription",
             "Aspect-Ratio Preserving Normalization",
@@ -135,7 +133,8 @@ def analyze_single_word():
         }), 400
 
     try:
-        result = recognize_handwriting(
+        ml = _get_ml_components()
+        result = ml["recognize_handwriting"](
             image_input=image_bytes,
             expected_word=expected_word,
             preprocess=preprocess_flag
@@ -173,7 +172,8 @@ def batch_analyze():
         return jsonify({"error": "All uploaded files were empty.", "status": "error"}), 400
 
     try:
-        batch_result = batch_recognize_handwriting(
+        ml = _get_ml_components()
+        batch_result = ml["batch_recognize_handwriting"](
             image_inputs=image_byte_list,
             expected_words=expected_words,
             preprocess=preprocess_flag
@@ -181,4 +181,3 @@ def batch_analyze():
         return jsonify(batch_result), 200
     except Exception as e:
         return jsonify({"error": str(e), "status": "error"}), 500
-

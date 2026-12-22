@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════════════════
+   Result Display — Dark Glassmorphism
+   ═══════════════════════════════════════════════════════ */
+
+.result-container {
+  background: var(--lf-bg-glass);
+  backdrop-filter: var(--lf-blur-md);
+  -webkit-backdrop-filter: var(--lf-blur-md);
+  border-radius: var(--lf-radius-lg);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow-md);
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  color: var(--lf-text-primary);
+  text-align: left;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.result-container h2 {
+  text-align: center;
+  color: var(--lf-text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  padding: 12px 16px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-md);
+  transition: all 0.25s ease;
+}
+
+.result-item:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--lf-border-hover);
+}
+
+.result-label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--lf-text-secondary);
+}
+
+.result-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--lf-indigo-light);
+}
+
+.corrected-text {
+  background-color: rgba(79, 70, 229, 0.05);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  padding: 15px;
+  border-radius: var(--lf-radius-md);
+  margin-top: 20px;
+  color: var(--lf-text-secondary);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .result-container {
+    padding: 1.25rem 1rem !important;
+    margin: 1rem auto !important;
+    border-radius: 16px !important;
+  }
+
+  .result-container h2 {
+    font-size: 1.3rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .result-item {
+    padding: 10px 12px !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+
+  .result-value {
+    font-size: 1.1rem !important;
+  }
+}
+

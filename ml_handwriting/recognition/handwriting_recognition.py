@@ -18,7 +18,6 @@ import threading
 import time
 import numpy as np
 import cv2
-import torch
 from PIL import Image
 
 from ml_handwriting.config import (
@@ -119,6 +118,7 @@ class TrOCRHandwritingRecognizer:
             print(f"[RECOGNITION ENGINE] Initializing TrOCR ({self.model_name}) on device: {self.device}...")
 
             try:
+                import torch
                 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 
                 # Step 1: Attempt local cache load (fast, 0 network overhead)
@@ -262,6 +262,7 @@ class TrOCRHandwritingRecognizer:
         if self.is_loaded and self.model is not None and self.processor is not None:
             # Neural TrOCR Inference
             try:
+                import torch
                 pil_img = Image.fromarray(input_for_model)
                 pixel_values = self.processor(pil_img, return_tensors="pt").pixel_values.to(self.device)
 

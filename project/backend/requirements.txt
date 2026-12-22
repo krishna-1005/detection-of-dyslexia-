@@ -2,7 +2,6 @@ flask
 flask-cors
 textblob
 pyspellchecker
-google-generativeai
 google-genai
 python-dotenv
 python-docx
@@ -12,8 +11,5 @@ firebase-admin
 PyJWT
 requests
 pillow
-transformers
 numpy
 opencv-python-headless
---extra-index-url https://download.pytorch.org/whl/cpu
-torch

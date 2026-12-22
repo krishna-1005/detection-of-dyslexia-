@@ -1,0 +1,482 @@
+/* ═══════════════════════════════════════════════════════
+   Therapy Suite & Exercises — Premium Modern Clinical UI
+   ═══════════════════════════════════════════════════════ */
+
+.exercise-container-flat {
+  display: flex;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 32px;
+  border: 4px solid #ffeaa7;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* ── Stats Sidebar - Kid Arcade Theme ── */
+.exercise-stats-sidebar {
+  width: 310px;
+  min-width: 310px;
+  background: linear-gradient(180deg, #fff9e6 0%, #e6f7ff 100%);
+  padding: 2rem 1.6rem;
+  border-right: 4px solid #ffeaa7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ex-stat-card-mini {
+  background: #ffffff;
+  border: 3px solid #ffeaa7;
+  border-radius: 22px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 6px 0 rgba(255, 168, 1, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ex-stat-card-mini:hover {
+  box-shadow: 0 10px 0 rgba(255, 168, 1, 0.3);
+  border-color: #ffa801;
+  transform: translateY(-3px);
+}
+
+.ex-stat-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.ex-stat-icon-wrap.indigo { background: linear-gradient(135deg, #70a1ff 0%, #1e90ff 100%); color: #ffffff; }
+.ex-stat-icon-wrap.teal { background: linear-gradient(135deg, #2ed573 0%, #26de81 100%); color: #ffffff; }
+.ex-stat-icon-wrap.amber { background: linear-gradient(135deg, #ffa801 0%, #ff6b81 100%); color: #ffffff; }
+
+.ex-stat-val-big {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #2f3542;
+  font-family: var(--kids-font-display, 'Fredoka', 'Quicksand', sans-serif);
+  line-height: 1.1;
+}
+
+.analysis-box {
+  background: #ffffff;
+  padding: 1.35rem;
+  border-radius: 24px;
+  border: 3px solid #74b9ff;
+  box-shadow: 0 6px 0 rgba(116, 185, 255, 0.25);
+}
+
+/* Velocity Mini Bars */
+.velocity-bar-container {
+  margin-top: 1rem;
+  height: 64px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.velocity-bar-item {
+  flex: 1;
+  background: linear-gradient(180deg, #74b9ff 0%, #0984e3 100%);
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s ease;
+}
+
+.velocity-bar-item:hover {
+  background: linear-gradient(180deg, #ff4757 0%, #ff6b81 100%);
+  transform: scaleY(1.12);
+}
+
+/* ── Content Area ── */
+.exercise-content-area {
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.exercise-session {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.exercise-session h3,
+.visual-exercise-container h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--lf-text-primary);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.025em;
+}
+
+.exercise-desc,
+.visual-instructions {
+  color: var(--lf-text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+/* ── Sound Display Card (Phoneme & Auditory) ── */
+.sound-display-hero {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, rgba(13, 148, 136, 0.04) 100%);
+  border: 2px dashed rgba(37, 99, 235, 0.2);
+  border-radius: var(--lf-radius-xl);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.big-sound-card {
+  font-size: 2.8rem;
+  font-weight: 900;
+  background: var(--lf-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.btn-audio-hero {
+  background: #ffffff;
+  border: 1px solid var(--lf-border);
+  color: var(--lf-primary);
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--lf-radius-full);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: var(--lf-shadow-md);
+  transition: all 0.2s ease;
+}
+
+.btn-audio-hero:hover {
+  background: var(--lf-primary);
+  color: #ffffff;
+  border-color: var(--lf-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--lf-shadow-lg);
+}
+
+/* ── Match Buttons Grid ── */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.match-btn-tile {
+  padding: 1.35rem 1.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: 2px solid var(--lf-border);
+  background: #ffffff;
+  color: var(--lf-text-primary);
+  border-radius: var(--lf-radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: var(--lf-shadow-sm);
+  position: relative;
+}
+
+.match-btn-tile:hover {
+  border-color: var(--lf-primary);
+  background: var(--lf-primary-soft);
+  color: var(--lf-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--lf-shadow-md);
+}
+
+.match-btn-tile.correct-selected {
+  background: var(--lf-emerald-soft) !important;
+  border-color: var(--lf-emerald) !important;
+  color: var(--lf-emerald) !important;
+}
+
+.match-btn-tile.incorrect-selected {
+  background: var(--lf-rose-soft) !important;
+  border-color: var(--lf-rose) !important;
+  color: var(--lf-rose) !important;
+}
+
+/* ── Visual Tracking Card ── */
+.reading-card {
+  background: #ffffff;
+  border-radius: var(--lf-radius-lg);
+  border: 1px solid var(--lf-border);
+  padding: 2.25rem;
+  width: 100%;
+  position: relative;
+  margin-bottom: 2rem;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--lf-shadow-sm);
+}
+
+.tracking-word {
+  padding: 3px 6px;
+  border-radius: var(--lf-radius-sm);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.tracking-word.active {
+  background: var(--lf-primary);
+  color: #ffffff !important;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+/* ── Ran Naming Grid ── */
+.naming-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.naming-tile {
+  background: #ffffff;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-lg);
+  padding: 1.25rem;
+  text-align: center;
+  font-size: 3rem;
+  box-shadow: var(--lf-shadow-sm);
+  transition: transform 0.2s ease;
+}
+
+.naming-tile:hover {
+  transform: scale(1.05);
+}
+
+/* Completion Box */
+.exercise-completion-card {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(13, 148, 136, 0.05) 100%);
+  border-radius: var(--lf-radius-xl);
+  border: 1px solid var(--lf-border);
+}
+
+.completion-trophy {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: floatAnimation 3s ease-in-out infinite;
+}
+
+.btn-finish {
+  background: var(--lf-gradient-primary);
+  color: #ffffff !important;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: var(--lf-radius-md);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-finish:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ── Mobile Responsive Adjustments ── */
+@media (max-width: 900px) {
+  .exercise-container-flat {
+    flex-direction: column;
+  }
+
+  .exercise-stats-sidebar {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid var(--lf-border);
+    padding: 1.25rem 1rem;
+  }
+
+  .exercise-content-area {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .match-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .naming-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .big-sound-card {
+    font-size: 3rem;
+  }
+
+  .sound-display-hero {
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   Advanced Therapy Modules — Gamified Mechanics Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* Morphology Shake & Confetti */
+@keyframes morphShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.morph-shake {
+  animation: morphShake 0.5s ease-in-out;
+}
+
+@keyframes morphConfettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(180px) rotate(360deg); opacity: 0; }
+}
+
+.morph-block:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.morph-slot:hover {
+  border-color: var(--lf-primary) !important;
+}
+
+/* Karaoke Word States */
+.karaoke-word {
+  position: relative;
+  cursor: default;
+}
+
+.karaoke-word.active {
+  animation: karaokePulse 1s infinite alternate;
+}
+
+@keyframes karaokePulse {
+  from { transform: scale(1.08); box-shadow: 0 0 12px rgba(59, 130, 246, 0.4); }
+  to { transform: scale(1.14); box-shadow: 0 0 22px rgba(59, 130, 246, 0.7); }
+}
+
+/* Latency Badge Pulse */
+.latency-badge {
+  letter-spacing: 0.02em;
+}
+
+/* ── Therapy Hub Page Layout ── */
+.therapy-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.therapy-welcome-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  border: 3px solid #74b9ff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.therapy-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  text-align: left;
+}
+
+.therapy-active-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.therapy-info-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .therapy-page-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .therapy-page-header button {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .therapy-guidance-grid,
+  .therapy-info-details-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .therapy-welcome-card {
+    padding: 1.25rem 1rem !important;
+  }
+
+  .therapy-active-top-bar button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+

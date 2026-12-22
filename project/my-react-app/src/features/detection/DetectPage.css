@@ -1,0 +1,173 @@
+/* ═══════════════════════════════════════════════════════
+   Detect Page — Professional Light Clinical Layout
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Textarea ── */
+.analysis-input {
+  width: 100%;
+  min-height: 200px;
+  background: #ffffff;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 1.25rem;
+  font-size: 1rem;
+  color: var(--lf-text-primary);
+  resize: vertical;
+  line-height: 1.6;
+  font-family: inherit;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.analysis-input::placeholder {
+  color: var(--lf-text-muted);
+}
+
+.analysis-input:focus {
+  border-color: var(--lf-primary);
+  box-shadow: var(--lf-shadow-glow-indigo);
+}
+
+/* ── Focus Mode & Accessibility ── */
+.dyslexia-friendly .analysis-input,
+.dyslexia-friendly .reconstructed-text {
+  font-family: 'OpenDyslexic', 'Comic Sans MS', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+}
+
+/* ── Overcrowding Simulator ── */
+.overcrowding-active .analysis-input {
+  letter-spacing: -0.06em;
+  word-spacing: -0.04em;
+  line-height: 1.1;
+  filter: blur(0.3px);
+  user-select: none;
+}
+
+/* ── Color Overlays (Soft and calming light tints) ── */
+.overlay-yellow { background-color: rgba(253, 224, 71, 0.06) !important; }
+.overlay-blue { background-color: rgba(59, 130, 246, 0.06) !important; }
+.overlay-pink { background-color: rgba(244, 63, 94, 0.06) !important; }
+
+/* ── Medical Stat ── */
+.medical-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.medical-stat strong {
+  font-size: 0.95rem;
+  color: var(--lf-text-primary);
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-top-color: var(--lf-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Skeleton Loading (Clean static bars, no heavy glows) ── */
+.analysis-skeleton {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skeleton-item {
+  background: #e2e8f0;
+  height: 24px;
+  border-radius: var(--lf-radius-sm);
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ── Analytics & History Grid ── */
+.detect-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+}
+
+.detect-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.detect-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Mobile Responsive Adjustments ── */
+@media (max-width: 768px) {
+  .detect-analytics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .detect-header-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .detect-header-row button {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .detect-actions-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .detect-actions-row > div:first-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+
+  .detect-actions-row .btn-gradient {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  div[style*="gridTemplateColumns: 1.4fr 1fr"],
+  div[style*="grid-template-columns: 1.4fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .analysis-input {
+    min-height: 140px;
+    padding: 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

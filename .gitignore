@@ -4,16 +4,30 @@ node_modules/
 # Backend patterns
 project/backend/.env
 project/backend/venv/
+venv/
+.venv/
 **/__pycache__/
 *.pyc
+*.pyo
 
 # Frontend patterns
 project/my-react-app/.env
 project/my-react-app/build/
 project/my-react-app/node_modules/
+build/
 .env
 *.env
+!.env.example
 
-# ML weights & Netlify local state
+# ML weights, Hugging Face caches & incomplete downloads
 ml_handwriting/models/saved_models/
+**/huggingface/
+*.incomplete
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Deployment tool local state
 .netlify/
+.vercel/

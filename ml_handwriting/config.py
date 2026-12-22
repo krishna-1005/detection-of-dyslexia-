@@ -5,7 +5,21 @@ Configuration and Environment Settings
 
 import os
 from pathlib import Path
-import torch
+
+
+def get_device() -> str:
+    """Lazily detects CUDA availability without importing torch at module import time."""
+    if os.getenv("TROCR_DEVICE"):
+        return os.environ["TROCR_DEVICE"]
+    try:
+        import torch
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    except ImportError:
+        return "cpu"
+
+
+# Safe default without eager torch import; CUDA is resolved lazily when TrOCR loads.
+DEVICE = os.getenv("TROCR_DEVICE", "cpu")
 
 # Base Paths
 MODULE_ROOT = Path(__file__).resolve().parent
@@ -92,7 +106,5 @@ TROCR_SMALL_MODEL_NAME = "microsoft/trocr-small-handwritten"
 RECOGNITION_CONFIDENCE_THRESHOLD = 0.65
 MIN_IMAGE_CONTRAST_STD = 15.0
 
-# Execution Hardware
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 RANDOM_SEED = 42
 
