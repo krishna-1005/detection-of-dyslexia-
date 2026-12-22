@@ -12,3 +12,5 @@ firebase-admin
 PyJWT
 
 numpy
+
+opencv-python-headless
