@@ -10,10 +10,10 @@ PyPDF2
 gunicorn
 firebase-admin
 PyJWT
-
+requests
+pillow
+transformers
 numpy
-
 opencv-python-headless
-
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
